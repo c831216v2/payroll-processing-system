@@ -34,6 +34,28 @@ public class PayrollProcessor
         record.setNetSalary(netSalary);
         record.setProcessedDate(LocalDate.now());
 
+        if (employee.getEmployeeId() == null ||
+                employee.getEmployeeId().isBlank()) {
+            throw new IllegalArgumentException(
+                    "Employee ID is required");
+        }
+
+        if (employee.getSalary() == null ||
+                employee.getSalary() <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid salary");
+        }
+
+        System.out.println(
+                "Processed Employee: "
+                        + employee.getEmployeeId()
+                        + " | Net Salary: "
+                        + netSalary
+        );
+
+        System.out.println("Reading employee: "
+                + employee.getEmployeeId());
+
         return record;
     }
 }
